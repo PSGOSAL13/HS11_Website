@@ -1,5 +1,5 @@
-import { Menu, X, ChevronRight, Shield, Award, Users, TrendingUp, Volume2, VolumeX, Phone, Mail, MapPin } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { Menu, X, ChevronRight, Shield, Award, Users, TrendingUp, Phone, Mail, MapPin } from 'lucide-react';
+import { useState } from 'react';
 
 const EMAIL = 'hs11transportinc@gmail.com';
 const PHONE_DISPLAY = '(518) 577-6294';
@@ -16,17 +16,6 @@ const NAV_LINKS = [
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-
-  const toggleMute = () => {
-    const nextMuted = !isMuted;
-    setIsMuted(nextMuted);
-    if (heroVideoRef.current) {
-      heroVideoRef.current.muted = nextMuted;
-      heroVideoRef.current.play().catch(() => {});
-    }
-  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -67,10 +56,9 @@ function App() {
 
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <video
-          ref={heroVideoRef}
           autoPlay
           loop
-          muted={isMuted}
+          muted
           playsInline
           poster="/media/hero-poster.webp"
           className="absolute w-full h-full object-cover"
@@ -80,15 +68,6 @@ function App() {
         </video>
 
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/70 via-slate-900/55 to-slate-900/40"></div>
-
-        <button
-          type="button"
-          onClick={toggleMute}
-          className="absolute right-4 top-24 z-20 inline-flex items-center gap-2 rounded-lg bg-black/45 px-4 py-2 text-sm font-medium text-white hover:bg-black/60 transition-colors"
-        >
-          {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          {isMuted ? 'Unmute video' : 'Mute video'}
-        </button>
 
         <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
